@@ -64,7 +64,8 @@ NOT_REPORTED = "(not reported)"
 #: a docs-following developer nothing to act on.
 PARTIAL_TURN_HINT = (
     "(battery convention: a message containing 'do not finish' must return "
-    "text with finished=false — see docs/integration.md 'Partial turns')"
+    "text with finished=false — see the get-h3/shim repo's docs/integration.md "
+    "section 'Partial turns (`finished=false`)')"
 )
 
 
@@ -830,7 +831,8 @@ class H3TestBattery:
 
         The trigger is the convention, not the wording: a harness must
         return ``finished=false`` for any message whose content contains
-        ``do not finish`` (see ``docs/integration.md`` → "Partial turns").
+        ``do not finish`` (see the get-h3/shim repo's ``docs/integration.md``
+        section "Partial turns (`finished=false`)").
         The failure detail repeats it, because a developer who follows the
         docs and still fails this test has no way to guess the rule from
         ``got True`` (DF-H3-29).
