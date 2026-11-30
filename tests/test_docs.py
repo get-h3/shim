@@ -143,8 +143,14 @@ def test_partial_turn_hint_points_at_a_real_section() -> None:
     """``test_2_4``'s hint names a section that actually exists."""
     from h3_shim.test_battery import PARTIAL_TURN_HINT
 
-    section = PARTIAL_TURN_HINT.split("docs/integration.md '")[1].rstrip("')")
-    assert section == "Partial turns", PARTIAL_TURN_HINT
+    # DOC-45 repair: the hint now qualifies the repo and the exact heading
+    # ("... the get-h3/shim repo's docs/integration.md section 'Partial turns
+    # (`finished=false`)')"), so pin that contract instead of the old bare
+    # "docs/integration.md 'Partial turns'" anchor.
+    m = re.search(r"docs/integration\.md section '([^']+)'", PARTIAL_TURN_HINT)
+    assert m, f"hint no longer names the docs section: {PARTIAL_TURN_HINT}"
+    section = m.group(1)
+    assert section == "Partial turns (`finished=false`)", PARTIAL_TURN_HINT
     text = INTEGRATION_DOC.read_text(encoding="utf-8")
     assert f"### {section}" in text, f"docs/integration.md lost its {section!r} section"
     body = text[text.index(f"### {section}") :]
